@@ -12,9 +12,10 @@ import {
   TextArea,
   TextField,
 } from "@heroui/react";
+import { signUp } from "@/lib/auth-client";
 
 const SignUpPage = () => {
-  const onSubmit = (e) => {
+  const onSubmit = async(e) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const data = {};
@@ -22,7 +23,13 @@ const SignUpPage = () => {
     formData.forEach((value, key) => {
       data[key] = value.toString();
     });
-    console.log(data);
+    const { data:signUpData, error } = await signUp.email({
+    name: data.name,
+    email: data.email,
+    password: data.password,
+    callbackURL: "/",
+    });
+    console.log(signUpData,error);
   };
   return(
     <div className="flex justify-center">
