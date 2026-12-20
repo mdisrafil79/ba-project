@@ -1,9 +1,10 @@
 "use client";
 import React from 'react';
 import {Button, Description, FieldError, Form, Input, Label, TextField} from "@heroui/react";
+import { signIn } from '@/lib/auth-client';
 
 const signInPage = () => {
-    const onSubmit = (e) => {
+    const onSubmit = async(e) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const data = {};
@@ -11,7 +12,12 @@ const signInPage = () => {
     formData.forEach((value, key) => {
       data[key] = value.toString();
     });
-    console.log();
+    const { data:signInData, error } = await signIn.email({
+    email: data.email,
+    password: data.password,
+    callbackURL: "/",
+});
+    console.log(signInData)
   };
     return (
         <div className='flex justify-center'>
