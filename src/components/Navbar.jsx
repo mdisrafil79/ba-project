@@ -1,8 +1,24 @@
+"use client"
 import { useState } from "react";
-import { Link, Button } from "@heroui/react";
+import NextLink from "next/link";
+import {Link,  Button } from "@heroui/react";
+import { authClient } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const router = useRouter()
+
+  const { data: session } = authClient.useSession()
+  const handleSignOut = async() =>{
+    await authClient.signOut({
+  fetchOptions: {
+    onSuccess: () => {
+      router.push("/sign-in"); // redirect to login page
+    },
+  },
+  });
+  }
 
   return (
     <nav className="sticky top-0 z-40 w-full border-b border-separator bg-background/70 backdrop-blur-lg">
@@ -39,7 +55,7 @@ export default function Navbar() {
             </svg>
           </button>
           <div className="flex items-center gap-3">
-            <p className="font-bold">ACME</p>
+            <Link href="/" className="font-bold">Home</Link>
           </div>
         </div>
         <ul className="hidden items-center gap-4 md:flex">
@@ -51,13 +67,22 @@ export default function Navbar() {
               Dashboard
             </Link>
           </li>
-          <li>
-            <Link href="#">Pricing</Link>
+          {
+            session?.user && <li>
+            <Link href="/profile">Profile</Link>
           </li>
+          }
         </ul>
         <div className="hidden items-center gap-4 md:flex">
-          <Link href="#">Login</Link>
-          <Button>Sign Up</Button>
+          {
+            session?.user ? 
+            <>
+                <Button onClick={handleSignOut}>Logout</Button>
+            </>:
+                <><Link href="/sign-in">Login</Link>
+                <Link href="/sign-up"><Button>Sign Up</Button></Link>
+            </>
+          }
         </div>
       </header>
       {isMenuOpen && (
@@ -75,14 +100,16 @@ export default function Navbar() {
             </li>
             <li>
               <Link href="#" className="block py-2">
-                Pricing
+                Profile
               </Link>
             </li>
             <li className="mt-4 flex flex-col gap-2 border-t border-separator pt-4">
-              <Link href="#" className="block py-2">
+              <Link href="/sign-in" className="block py-2">
                 Login
               </Link>
-              <Button className="w-full">Sign Up</Button>
+              <Link href="/sign-up">
+                <Button className="w-full">Sign Up</Button>
+              </Link>
             </li>
           </ul>
         </div>
