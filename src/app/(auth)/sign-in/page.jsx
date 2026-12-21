@@ -1,7 +1,7 @@
 "use client";
 import React from 'react';
 import {Button, Description, FieldError, Form, Input, Label, TextField} from "@heroui/react";
-import { signIn } from '@/lib/auth-client';
+import { signIn ,authClient} from '@/lib/auth-client';
 
 const signInPage = () => {
     const onSubmit = async(e) => {
@@ -19,6 +19,11 @@ const signInPage = () => {
 });
     console.log(signInData)
   };
+  const login = async () => {
+  const data = await authClient.signIn.social({
+    provider: "google",
+  });
+};
     return (
         <div className='flex justify-center'>
             <Form className="flex w-96 flex-col gap-4" onSubmit={onSubmit}>
@@ -68,6 +73,7 @@ const signInPage = () => {
           Reset
         </Button>
       </div>
+      <Button onClick={login}>Google SignIn</Button>
     </Form>
         </div>
     );
