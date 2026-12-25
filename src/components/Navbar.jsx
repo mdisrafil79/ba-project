@@ -1,24 +1,24 @@
-"use client"
+"use client";
 import { useState } from "react";
 import NextLink from "next/link";
-import {Link,  Button } from "@heroui/react";
+import { Link, Button } from "@heroui/react";
 import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const router = useRouter()
+  const router = useRouter();
 
-  const { data: session } = authClient.useSession()
-  const handleSignOut = async() =>{
+  const { data: session } = authClient.useSession();
+  const handleSignOut = async () => {
     await authClient.signOut({
-  fetchOptions: {
-    onSuccess: () => {
-      router.push("/sign-in"); // redirect to login page
-    },
-  },
-  });
-  }
+      fetchOptions: {
+        onSuccess: () => {
+          router.push("/sign-in"); // redirect to login page
+        },
+      },
+    });
+  };
 
   return (
     <nav className="sticky top-0 z-40 w-full border-b border-separator bg-background/70 backdrop-blur-lg">
@@ -55,7 +55,9 @@ export default function Navbar() {
             </svg>
           </button>
           <div className="flex items-center gap-3">
-            <Link href="/" className="font-bold">Home</Link>
+            <Link href="/" className="font-bold">
+              Home
+            </Link>
           </div>
         </div>
         <ul className="hidden items-center gap-4 md:flex">
@@ -63,26 +65,33 @@ export default function Navbar() {
             <Link href="#">Features</Link>
           </li>
           <li>
-            <Link href="#" className="font-medium text-accent" aria-current="page">
+            <Link
+              href="#"
+              className="font-medium text-accent"
+              aria-current="page"
+            >
               Dashboard
             </Link>
           </li>
-          {
-            session?.user && <li>
-            <Link href="/profile">Profile</Link>
-          </li>
-          }
+          {session?.user && (
+            <li>
+              <Link href="/profile">Profile</Link>
+            </li>
+          )}
         </ul>
         <div className="hidden items-center gap-4 md:flex">
-          {
-            session?.user ? 
+          {session?.user ? (
             <>
-                <Button onClick={handleSignOut}>Logout</Button>
-            </>:
-                <><Link href="/sign-in">Login</Link>
-                <Link href="/sign-up"><Button>Sign Up</Button></Link>
+              <Button onClick={handleSignOut}>Logout</Button>
             </>
-          }
+          ) : (
+            <>
+              <Link href="/sign-in">Login</Link>
+              <Link href="/sign-up">
+                <Button>Sign Up</Button>
+              </Link>
+            </>
+          )}
         </div>
       </header>
       {isMenuOpen && (
